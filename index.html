@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiwoong (Alex) Choi</title>
+<meta name="description" content="Jiwoong (Alex) Choi, robot learning researcher: selected work, publication and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --gray: #9d9ea0;
+  --rule: #e2e3e5;
+  --placeholder: #f1f2f3;
+  --overlay: #acb0b7;
+  --accent: #2b44ff;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --margin: clamp(1.25rem, 4.35vw, 5rem);
+  --size-xl: clamp(2.3rem, 4.2vw, 4.5rem);
+  --size-l: clamp(1.5rem, 2.8vw, 3rem);
+  --size-m: clamp(1.05rem, 1.35vw, 1.5rem);
+  --size-s: 0.75rem;
+  --track-xl: -0.03em;
+  --track-l: -0.03em;
+  --track-m: -0.02em;
+  --radius: 25px;
+  --weight-display: 560;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { padding-inline: var(--margin); }
+.gray { color: var(--gray); }
+::selection { background: var(--accent); color: #ffffff; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Hero: one large first-person statement, the contact row, and a bar pinned to the bottom of the first screen. */
+.hero { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding-top: clamp(1.5rem, 3.2vw, 3.5rem); }
+/* The second sentence starts its own line, as on Onur's site; the local-time readout sits at its right end. */
+.statement-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.statement-now { display: block; }
+.clock { display: flex; flex: none; align-items: center; gap: 0.3rem; padding-bottom: 0.9em; font-size: var(--size-s); letter-spacing: -0.01em; white-space: nowrap; }
+.clock-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--text); }
+.statement { margin: 0; font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.083; letter-spacing: var(--track-xl); }
+.more { display: inline-block; margin-top: clamp(1.25rem, 2.6vw, 2.75rem); color: var(--gray); font-size: var(--size-m); letter-spacing: var(--track-m); transition: color 0.2s; }
+.more:hover, .more:focus-visible { color: var(--accent); }
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.1rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+  font-size: var(--size-m);
+  letter-spacing: var(--track-m);
+}
+.contact-row ul { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1rem, 2.2vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
+.contact-row a { color: var(--gray); transition: color 0.2s; }
+.contact-row a:hover, .contact-row a:focus-visible { color: var(--accent); }
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 3rem;
+  padding-block: 1.25rem 1.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--size-m);
+  letter-spacing: var(--track-m);
+}
+.hero-bottom a .gray { transition: color 0.2s; }
+.hero-bottom a:hover .gray { color: var(--accent); }
+.note { font-size: var(--size-s); letter-spacing: -0.01em; }
+
+/* Work sections: big title, large lead sentence, role and date row, detail rows, then media. */
+.work { padding-top: clamp(7rem, 15vw, 17rem); }
+.work-title { margin: 0 0 clamp(2.5rem, 6.5vw, 7.5rem); font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.083; letter-spacing: var(--track-xl); }
+/* A paper title split at its colon: the short title above, the rest in gray below. */
+.work-title.has-subtitle { margin-bottom: 0.5rem; }
+.work-subtitle { margin: 0 0 clamp(2.5rem, 6.5vw, 7.5rem); color: var(--gray); font-size: clamp(1.25rem, 2.1vw, 2.25rem); font-weight: var(--weight-display); line-height: 1.15; letter-spacing: var(--track-l); }
+.work-lead { margin: 0 0 clamp(1.75rem, 3vw, 3.25rem); font-size: var(--size-l); font-weight: var(--weight-display); line-height: 1.167; letter-spacing: var(--track-l); }
+.facts { margin-bottom: 0; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); font-size: var(--size-m); line-height: 1.25; letter-spacing: var(--track-m); }
+.fact-row { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 0.25rem 1.5rem; }
+.fact-row + .fact-row { margin-top: 0.35rem; }
+.fact-row em { font-style: normal; }
+
+/* Project media: clips sit in rounded windows that trim their title and caption bars. */
+.work .more { color: var(--accent); }
+.work .more:hover, .work .more:focus-visible { color: var(--text); }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2.25rem); margin-top: clamp(2rem, 3.5vw, 3.5rem); }
+.gallery figure { margin: 0; }
+.clip { position: relative; overflow: hidden; aspect-ratio: 1280 / 950; border-radius: var(--radius); background: var(--placeholder); }
+/* 165 px of the 1280 px-wide frame are trimmed at the top. */
+.clip video { display: block; width: 100%; height: auto; margin-top: -12.9%; opacity: 0; transition: opacity 0.9s ease; }
+.clip video.ready { opacity: 1; }
+.gallery figcaption { margin-top: 0.9rem; font-size: var(--size-m); letter-spacing: var(--track-m); }
+
+
+.foot { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding-block: clamp(10rem, 20vw, 22rem) clamp(6rem, 10vw, 10rem); text-align: center; }
+.back { color: var(--gray); font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.083; letter-spacing: var(--track-xl); transition: color 0.2s; }
+.back:hover, .back:focus-visible { color: var(--accent); }
+.foot small { font-size: var(--size-m); letter-spacing: var(--track-m); }
+
+/* Floating dock: the current section on the left, previous / index / next on the right. */
+.dock {
+  position: fixed;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 1.5rem;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.dock.shown { opacity: 1; transform: none; }
+.dock.shown .pill { pointer-events: auto; }
+.pill { display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem; border-radius: 999px; background: #000000; color: #ffffff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+.pill-current { justify-content: space-between; min-width: 15.75rem; padding-left: 1.4rem; }
+.pill-text { display: flex; flex-direction: column; font-size: 0.8rem; line-height: 1.35; }
+.pill-text span:last-child { color: var(--gray); }
+.badge, .dot { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--overlay); color: #000000; }
+/* Speech-bubble badge: the bottom-left corner stays square. */
+.badge { background: var(--accent); color: #ffffff; border-radius: 50% 50% 50% 0; font-size: 1.15rem; font-weight: 500; }
+.dot { padding: 0; border: 0; font: 600 0.68rem/1.05 var(--font); cursor: pointer; transition: background-color 0.2s; }
+.dot:hover, .dot:focus-visible { background: var(--accent); color: #ffffff; }
+.dot span { display: block; text-align: center; }
+
+/* Index overlay listing every section. */
+.index {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+.index.open { opacity: 1; visibility: visible; }
+.index nav { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 2rem var(--margin); text-align: center; }
+.index nav a { color: #ffffff; font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.12; letter-spacing: var(--track-xl); transition: color 0.2s; }
+.index nav a:hover, .index nav a:focus-visible { color: rgba(255, 255, 255, 0.55); }
+.index-close {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2rem;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #000000;
+  color: var(--gray);
+  font: 500 1.1rem/1 var(--font);
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.index-close:hover { color: #ffffff; }
+
+@media (max-width: 760px) {
+  .statement-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .clock { padding-bottom: 0; }
+  .fact-row, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .pill-current { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .clip video, .dock, .index { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap" id="top">
+  <div>
+    <div class="statement-row">
+      <h1 class="statement">I’m Jiwoong (Alex) Choi, a robotics researcher passionate about physical AI, robot learning and robot safety.
+        <span class="statement-now">Now working on physically grounded world models for safe manipulation in clutter.</span>
+        <span class="statement-now">Currently based in Austin, TX.</span></h1>
+      <span class="clock" aria-label="Local time in Austin, Texas"><span class="clock-dot"></span><span id="clock-time"></span></span>
+    </div>
+    <a class="more" href="Choi_Jiwoong_Resume.pdf">Read More →</a>
+    <div class="contact-row">
+      <span>Contact</span>
+      <ul>
+        <li><a href="mailto:choijiwoong8673@gmail.com">Email</a></li>
+        <li><a href="https://github.com/mintChocolate717">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jiwoongchoi7">LinkedIn</a></li>
+        <li><a href="Choi_Jiwoong_Resume.pdf">Resume</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <a href="#dare"><span class="gray">Scroll down</span> for the selected work</a>
+    <span class="note">Last updated October 14, 2026</span>
+  </div>
+</header>
+
+<main>
+
+
+<section class="work wrap" id="dare" data-title="Back to the Future" data-kind="Selected work">
+  <h2 class="work-title has-subtitle">Back to the Future</h2>
+  <p class="work-subtitle">Predicting Long-Horizon Dynamics with Retrospective Correction for Disturbance-Aware Retrieval</p>
+  <p class="work-lead">Grabbing a bottle from a packed cabinet is easy for people and hard for robots. With no room to lift the target over its neighbors, a robot has to push through them, and the disturbance can travel past the nearest objects and topple one. As first author, I led DARE: its graph-neural-network world model predicts how contact spreads from object to object, and its learned corrector goes back to fix earlier predictions when a new observation arrives. Under noisy observations, that correction lifted 10-object retrieval success from 0% to 80–100%; with clean ones, my planner succeeded in 90–100% of simulated 20-object cabinets, against 10–20% for direct-retrieval and collision-avoidance baselines.</p>
+  <div class="facts">
+    <div class="fact-row"><span>Robot Learning Researcher, <em>Texas A&amp;M University</em>, College Station, TX</span><span>05/2026 – present</span></div>
+    <div class="fact-row"><span class="gray">Robotics Lab | Advisor: Dr. Yiwei Lyu</span></div>
+    <div class="fact-row"><span class="gray">First author</span></div>
+    <div class="fact-row"><span class="gray">Submitted to ICRA 2027, under review</span></div>
+  </div>
+  <a class="more" href="https://the-back-to-the-future.github.io">Project page ↗</a>
+  <div class="gallery">
+    <figure>
+      <div class="clip"><video src="media/dare-direct.mp4" width="1280" height="1248" autoplay muted loop playsinline preload="metadata" aria-label="Direct retrieval in a simulated cabinet"></video></div>
+      <figcaption><span class="gray">Direct retrieval</span></figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="media/dare-retrieval.mp4" width="1280" height="1248" autoplay muted loop playsinline preload="metadata" aria-label="DARE retrieval in the same simulated cabinet"></video></div>
+      <figcaption>DARE</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="work wrap" id="solver" data-title="Popping Bubbles" data-kind="Selected work">
+  <h2 class="work-title has-subtitle">Popping Bubbles</h2>
+  <p class="work-subtitle">Isogeometric Navier–Stokes–Korteweg Simulation of Bubble Nucleation and Cavitation</p>
+  <p class="work-lead">Collapsing vapor bubbles damage ship propellers, can damage the fine lines on semiconductor wafers during cleaning, and have been proposed as a mechanism of blast-induced brain injury. Predicting how a bubble forms and evolves means modeling a liquid–vapor phase change across a moving interface. With Dr. Chad Landis at the Oden Institute, I model it with the Navier–Stokes–Korteweg equations and am building a JAX isogeometric solver that reaches optimal O(h⁴) convergence. Resolving that moving interface stretched runs to as long as 166 hours, so I am designing a fully adaptive mesh with self-stopping refinement thresholds, projected to cut them to 25 hours, toward a first-author paper.</p>
+  <div class="facts">
+    <div class="fact-row"><span>Computational Physics Researcher, <em>The University of Texas at Austin</em>, Austin, TX</span><span>10/2025 – present</span></div>
+    <div class="fact-row"><span class="gray">Oden Institute | Advisor: Dr. Chad Landis</span></div>
+  </div>
+</section>
+
+<section class="work wrap" id="kla" data-title="KLA 5D Analyzer" data-kind="Selected work">
+  <h2 class="work-title">KLA 5D Analyzer</h2>
+  <p class="work-lead">Chipmakers rely on KLA’s inspection and metrology systems to reach their target yields. Across two internships, I worked on KLA's 5D Analyzer. I adapted and refactored normalized spatial uncertainty (NSU) code into Python for a team metrology-targeting pipeline that cut runtime 33% over the grid-based approach. I also made NSU visible across the whole die, with gradients that auto-scale to chosen criteria instead of manual color and scale setup, and built an all-in-one data input node that replaced 15+ per-type input nodes and centralized data management for entire workflows.</p>
+  <div class="facts">
+    <div class="fact-row"><span>Application Development Engineering Intern, <em>KLA Corporation</em>, Austin, TX</span><span>05/2024 – 12/2024, 05/2025 – 08/2025</span></div>
+  </div>
+</section>
+
+<section class="work wrap" id="panel" data-title="Sandwich Panel" data-kind="Selected work">
+  <h2 class="work-title">Foam-Core Spacecraft Sandwich Panel</h2>
+  <p class="work-lead">A satellite panel has to survive the shaking of launch and the temperature swings of orbit. On a CubeSat it must also carry loads, insulate and shield radiation inside a 10 cm × 10 cm square, where material, geometry and mass all compete. As engineering lead of a 9-person senior-design team working with Southwest Research Institute (SwRI), I directed the Ansys Mechanical vibration and thermal simulations of our foam-core sandwich panel and validated them against SwRI’s tests. The panel passed 14.1 g RMS random vibration on all three axes and came through thermal cycling from −40 °C to +61 °C without damage.</p>
+  <div class="facts">
+    <div class="fact-row"><span>Senior Design with Southwest Research Institute (SwRI)</span><span>09/2025 – 04/2026</span></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot wrap">
+  <a class="back" href="#top">Back to Top</a>
+  <small>© 2026 Jiwoong (Alex) Choi</small>
+</footer>
+
+<div class="dock" id="dock">
+  <div class="pill pill-current">
+    <div class="pill-text"><span id="dock-title">Back to the Future</span><span id="dock-kind">Selected work</span></div>
+    <span class="badge" id="dock-count">1</span>
+  </div>
+  <div class="pill">
+    <button class="dot" id="previous" type="button" aria-label="Previous section (key A)"><span>↑</span><span>A</span></button>
+    <button class="dot" id="index-open" type="button" aria-label="Open the index">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="dot" id="next" type="button" aria-label="Next section (key S)"><span>S</span><span>↓</span></button>
+  </div>
+</div>
+
+<div class="index" id="index" role="dialog" aria-modal="true" aria-label="Index">
+  <nav id="index-links"></nav>
+  <button class="index-close" id="index-close" type="button" aria-label="Close the index">✕</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sections = Array.from(document.querySelectorAll("section[data-title]"));
+  const dock = document.getElementById("dock");
+  const dockTitle = document.getElementById("dock-title");
+  const dockKind = document.getElementById("dock-kind");
+  const dockCount = document.getElementById("dock-count");
+  const index = document.getElementById("index");
+  const indexLinks = document.getElementById("index-links");
+  let current = 0;
+  let heroVisible = true;
+  let footVisible = false;
+
+  // Local time in Texas, refreshed every 30 seconds.
+  const CLOCK_TIME_ZONE = "America/Chicago";
+  const CLOCK_REFRESH_MS = 30000;
+  const clockFormat = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: CLOCK_TIME_ZONE });
+  const clockTime = document.getElementById("clock-time");
+  function showTime() { clockTime.textContent = clockFormat.format(new Date()); }
+  showTime();
+  window.setInterval(showTime, CLOCK_REFRESH_MS);
+
+  // Clips fade in once their first frame is ready; with reduced motion they wait for a click.
+  document.querySelectorAll(".clip video").forEach(function (video) {
+    function markReady() { video.classList.add("ready"); }
+    if (video.readyState >= 2) { markReady(); }
+    video.addEventListener("loadeddata", markReady);
+    if (REDUCED_MOTION) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.controls = true;
+    }
+  });
+
+  function showSection(position) {
+    current = position;
+    const section = sections[position];
+    dockTitle.textContent = section.dataset.title;
+    dockKind.textContent = section.dataset.kind;
+    dockCount.textContent = String(position + 1);
+  }
+
+  function updateDock() {
+    dock.classList.toggle("shown", !heroVisible && !footVisible);
+  }
+
+  function goTo(position) {
+    const target = Math.max(0, Math.min(sections.length - 1, position));
+    sections[target].scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  }
+
+  const sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { showSection(sections.indexOf(entry.target)); }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(function (section) { sectionObserver.observe(section); });
+
+  new IntersectionObserver(function (entries) {
+    heroVisible = entries[0].isIntersecting;
+    updateDock();
+  }, { threshold: 0.35 }).observe(document.getElementById("top"));
+
+  new IntersectionObserver(function (entries) {
+    footVisible = entries[0].isIntersecting;
+    updateDock();
+  }).observe(document.querySelector(".foot"));
+
+  sections.forEach(function (section) {
+    const link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = section.dataset.title;
+    indexLinks.append(link);
+  });
+
+  function openIndex() {
+    index.classList.add("open");
+    document.getElementById("index-close").focus();
+  }
+
+  function closeIndex() {
+    index.classList.remove("open");
+  }
+
+  document.getElementById("previous").addEventListener("click", function () { goTo(current - 1); });
+  document.getElementById("next").addEventListener("click", function () { goTo(current + 1); });
+  document.getElementById("index-open").addEventListener("click", openIndex);
+  document.getElementById("index-close").addEventListener("click", closeIndex);
+  indexLinks.addEventListener("click", function (event) {
+    if (event.target.closest("a")) { closeIndex(); }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.metaKey || event.ctrlKey || event.altKey) { return; }
+    if (event.key === "Escape") { closeIndex(); return; }
+    if (index.classList.contains("open") || heroVisible) { return; }
+    if (event.key === "a" || event.key === "A") { goTo(current - 1); }
+    if (event.key === "s" || event.key === "S") { goTo(current + 1); }
+  });
+})();
+</script>
+</body>
+</html>
