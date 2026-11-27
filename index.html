@@ -47,11 +47,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Hero: one large first-person statement, the contact row, and a bar pinned to the bottom of the first screen. */
 .hero { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding-top: clamp(1.5rem, 3.2vw, 3.5rem); }
-/* The second sentence starts its own line, as on Onur's site; the local-time readout sits at its right end. */
-.statement-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+/* The second sentence starts its own line, as on Onur's site. */
 .statement-now { display: block; }
-.clock { display: flex; flex: none; align-items: center; gap: 0.3rem; padding-bottom: 0.9em; font-size: var(--size-s); letter-spacing: -0.01em; white-space: nowrap; }
-.clock-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--text); }
 .statement { margin: 0; font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.083; letter-spacing: var(--track-xl); }
 .more { display: inline-block; margin-top: clamp(1.25rem, 2.6vw, 2.75rem); color: var(--gray); font-size: var(--size-m); letter-spacing: var(--track-m); transition: color 0.2s; }
 .more:hover, .more:focus-visible { color: var(--accent); }
@@ -177,8 +174,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .index-close:hover { color: #ffffff; }
 
 @media (max-width: 760px) {
-  .statement-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .clock { padding-bottom: 0; }
   .fact-row, .gallery { grid-template-columns: minmax(0, 1fr); }
   .pill-current { min-width: 0; }
 }
@@ -201,12 +196,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 <header class="hero wrap" id="top">
   <div>
-    <div class="statement-row">
-      <h1 class="statement">I’m Jiwoong (Alex) Choi, a robotics researcher passionate about physical AI, robot learning and robot safety.
-        <span class="statement-now">Now working on physically grounded world models for safe manipulation in clutter.</span>
-        <span class="statement-now">Currently based in Austin, TX.</span></h1>
-      <span class="clock" aria-label="Local time in Austin, Texas"><span class="clock-dot"></span><span id="clock-time"></span></span>
-    </div>
+    <h1 class="statement">I’m Jiwoong (Alex) Choi, a robotics researcher passionate about physical AI, robot learning and robot safety.
+        <span class="statement-now">Now working on physically grounded world models for safe manipulation in clutter.</span></h1>
     <a class="more" href="Choi_Jiwoong_Resume.pdf">Read More →</a>
     <div class="contact-row">
       <span>Contact</span>
@@ -318,15 +309,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   let current = 0;
   let heroVisible = true;
   let footVisible = false;
-
-  // Local time in Texas, refreshed every 30 seconds.
-  const CLOCK_TIME_ZONE = "America/Chicago";
-  const CLOCK_REFRESH_MS = 30000;
-  const clockFormat = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: CLOCK_TIME_ZONE });
-  const clockTime = document.getElementById("clock-time");
-  function showTime() { clockTime.textContent = clockFormat.format(new Date()); }
-  showTime();
-  window.setInterval(showTime, CLOCK_REFRESH_MS);
 
   // Clips fade in once their first frame is ready; with reduced motion they wait for a click.
   document.querySelectorAll(".clip video").forEach(function (video) {
