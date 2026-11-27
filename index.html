@@ -67,7 +67,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .contact-row ul { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1rem, 2.2vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
 .contact-row a { color: var(--gray); transition: color 0.2s; }
 .contact-row a:hover, .contact-row a:focus-visible { color: var(--accent); }
-.portrait { display: block; width: clamp(7rem, 12vw, 11rem); height: auto; aspect-ratio: 1; margin-top: 2rem; border-radius: var(--radius); object-fit: cover; }
+/* The portrait bounces inside the free band of the hero, like a screen saver. */
+.portrait-field { --portrait: clamp(5rem, 8vw, 8rem); position: relative; flex: 1 1 auto; min-height: calc(var(--portrait) + 3rem); margin-top: 1.25rem; }
+.portrait { position: absolute; top: 0; left: 0; display: block; width: var(--portrait); height: auto; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; will-change: transform; }
 .hero-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -200,7 +202,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 <header class="hero wrap" id="top">
   <div>
-    <h1 class="statement">I’m Jiwoong (Alex) Choi, a robotics researcher passionate about physical AI, robot learning and robot safety.
+    <h1 class="statement">I’m Jiwoong (Alex) Choi, and I like researching physical AI, robot learning and robot safety.
         <span class="statement-now">Now working on physically grounded world models for safe manipulation in clutter.</span></h1>
     <a class="more" href="Choi_Jiwoong_Resume.pdf">Read More →</a>
     <div class="contact-row">
@@ -213,7 +215,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       </ul>
     </div>
   </div>
-  <img class="portrait" src="media/portrait.jpg" alt="Jiwoong (Alex) Choi" width="900" height="900">
+  <div class="portrait-field" id="portrait-field">
+    <img class="portrait" id="portrait" src="media/portrait.jpg" alt="Jiwoong (Alex) Choi" width="900" height="900">
+  </div>
   <div class="hero-bottom">
     <a href="#dare"><span class="gray">Scroll down</span> for the selected work</a>
     <span class="note">Last updated November 27, 2026</span>
@@ -327,6 +331,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       video.controls = true;
     }
   });
+
+  // The portrait moves at a constant speed and reflects off the edges of its field.
+  // With reduced motion it stays in the top-left corner.
+  const PORTRAIT_SPEED = 110;
+  const portraitField = document.getElementById("portrait-field");
+  const portrait = document.getElementById("portrait");
+  const bounce = { x: 0, y: 0, vx: PORTRAIT_SPEED, vy: PORTRAIT_SPEED, last: 0 };
+
+  function stepPortrait(time) {
+    const dt = Math.min((time - bounce.last) / 1000, 0.05);
+    bounce.last = time;
+    if (heroVisible) {
+      const maxX = Math.max(0, portraitField.clientWidth - portrait.offsetWidth);
+      const maxY = Math.max(0, portraitField.clientHeight - portrait.offsetHeight);
+      bounce.x += bounce.vx * dt;
+      bounce.y += bounce.vy * dt;
+      if (bounce.x <= 0) { bounce.x = 0; bounce.vx = Math.abs(bounce.vx); }
+      if (bounce.x >= maxX) { bounce.x = maxX; bounce.vx = -Math.abs(bounce.vx); }
+      if (bounce.y <= 0) { bounce.y = 0; bounce.vy = Math.abs(bounce.vy); }
+      if (bounce.y >= maxY) { bounce.y = maxY; bounce.vy = -Math.abs(bounce.vy); }
+      portrait.style.transform = "translate(" + bounce.x + "px, " + bounce.y + "px)";
+    }
+    requestAnimationFrame(stepPortrait);
+  }
+
+  if (!REDUCED_MOTION) {
+    requestAnimationFrame(function (time) { bounce.last = time; requestAnimationFrame(stepPortrait); });
+  }
 
   function showSection(position) {
     current = position;
