@@ -111,6 +111,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .back { color: var(--gray); font-size: var(--size-xl); font-weight: var(--weight-display); line-height: 1.083; letter-spacing: var(--track-xl); transition: color 0.2s; }
 .back:hover, .back:focus-visible { color: var(--accent); }
 .foot small { font-size: var(--size-m); letter-spacing: var(--track-m); }
+.foot .credit { color: var(--gray); margin-top: -0.6rem; }
+.foot .credit a { transition: color 0.2s; }
+.foot .credit a:hover, .foot .credit a:focus-visible { color: var(--accent); }
 
 /* Floating dock: the current section on the left, previous / index / next on the right. */
 .dock {
@@ -273,6 +276,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <footer class="foot wrap">
   <a class="back" href="#top">Back to Top</a>
   <small>© 2026 Jiwoong (Alex) Choi</small>
+  <small class="credit">Design after <a href="https://onur.design" target="_blank" rel="noopener">Onur Çoban</a></small>
 </footer>
 
 <div class="dock" id="dock">
