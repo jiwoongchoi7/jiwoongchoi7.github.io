@@ -67,6 +67,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .contact-row ul { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1rem, 2.2vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
 .contact-row a { color: var(--gray); transition: color 0.2s; }
 .contact-row a:hover, .contact-row a:focus-visible { color: var(--accent); }
+.portrait { display: block; width: clamp(7rem, 12vw, 11rem); height: auto; aspect-ratio: 1; margin-top: 2rem; border-radius: var(--radius); object-fit: cover; }
 .hero-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -212,6 +213,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       </ul>
     </div>
   </div>
+  <img class="portrait" src="media/portrait.jpg" alt="Jiwoong (Alex) Choi" width="900" height="900">
   <div class="hero-bottom">
     <a href="#dare"><span class="gray">Scroll down</span> for the selected work</a>
     <span class="note">Last updated November 27, 2026</span>
